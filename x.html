@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IA Lucrativa PRO — Acervo completo de Inteligência Artificial</title>
+<meta name="description" content="Aprenda a usar Inteligência Artificial para economizar tempo, criar produtos digitais e acelerar seu trabalho com ferramentas e prompts prontos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-0:#03050b;
+    --bg-1:#060b18;
+    --bg-2:#0a1120;
+    --surface:rgba(15,23,42,0.55);
+    --surface-border:rgba(90,140,255,0.18);
+    --blue:#3d7dff;
+    --blue-soft:#5b93ff;
+    --cyan:#22d3ee;
+    --violet:#8b7bff;
+    --green:#34d399;
+    --red:#fb7185;
+    --text-0:#f4f6ff;
+    --text-1:#c3cbe0;
+    --text-2:#8890ab;
+    --grad-brand: linear-gradient(120deg, var(--blue) 0%, var(--cyan) 100%);
+    --font-display:'Space Grotesk', sans-serif;
+    --font-body:'Inter', sans-serif;
+    --font-mono:'JetBrains Mono', monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg-0);
+    color:var(--text-0);
+    font-family:var(--font-body);
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  img,svg{display:block;max-width:100%;}
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;}
+  section{position:relative;}
+
+  /* ambient background */
+  .bg-glow{
+    position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(600px 420px at 12% 8%, rgba(61,125,255,0.16), transparent 60%),
+      radial-gradient(700px 500px at 88% 18%, rgba(34,211,238,0.10), transparent 60%),
+      radial-gradient(900px 600px at 50% 100%, rgba(139,123,255,0.10), transparent 60%);
+  }
+  .grid-overlay{
+    position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0.35;
+    background-image:
+      linear-gradient(rgba(90,140,255,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(90,140,255,0.05) 1px, transparent 1px);
+    background-size:44px 44px;
+    mask-image:radial-gradient(1200px 700px at 50% 0%, black, transparent 75%);
+  }
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px;position:relative;z-index:1;}
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:12.5px;letter-spacing:0.14em;text-transform:uppercase;
+    color:var(--cyan);display:inline-flex;align-items:center;gap:8px;
+  }
+  .eyebrow::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan);}
+
+  h1,h2,h3{font-family:var(--font-display);letter-spacing:-0.01em;}
+  .section-title{font-size:clamp(28px,4vw,42px);font-weight:600;color:var(--text-0);margin-bottom:14px;}
+  .section-sub{color:var(--text-2);font-size:16px;max-width:600px;margin:0 auto;}
+  .center{text-align:center;margin:0 auto;}
+
+  /* glass card base */
+  .glass{
+    background:var(--surface);
+    border:1px solid var(--surface-border);
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+    border-radius:20px;
+  }
+
+  /* buttons */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    font-family:var(--font-display);font-weight:600;font-size:16px;
+    padding:16px 30px;border-radius:14px;border:none;cursor:pointer;
+    transition:transform .25s ease, box-shadow .25s ease, filter .25s ease;
+  }
+  .btn-primary{
+    background:var(--grad-brand);color:#04070f;
+    box-shadow:0 0 0 1px rgba(255,255,255,0.06) inset, 0 10px 30px -8px rgba(61,125,255,0.65);
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(255,255,255,0.1) inset, 0 16px 40px -8px rgba(34,211,238,0.7);filter:brightness(1.05);}
+  .btn-block{width:100%;}
+
+  /* ===== topbar promo ===== */
+  .promo-bar{
+    position:sticky;top:0;z-index:50;
+    background:linear-gradient(90deg, #0a1330, #0d1a3a 50%, #0a1330);
+    border-bottom:1px solid rgba(90,140,255,0.25);
+    padding:10px 16px;
+  }
+  .promo-inner{
+    max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:center;
+    gap:14px;flex-wrap:wrap;font-size:13.5px;
+  }
+  .promo-inner strong{color:var(--cyan);font-weight:700;}
+  .countdown{
+    display:flex;gap:6px;font-family:var(--font-mono);font-weight:600;
+  }
+  .countdown span{
+    background:rgba(34,211,238,0.12);
+    border:1px solid rgba(34,211,238,0.35);
+    color:var(--cyan);
+    padding:3px 8px;border-radius:6px;font-size:13px;min-width:30px;text-align:center;
+  }
+
+  /* ===== nav ===== */
+  header.nav{
+    position:relative;z-index:20;
+    padding:20px 0 0;
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;}
+  .logo{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:700;font-size:18px;}
+  .logo-mark{
+    width:34px;height:34px;border-radius:10px;background:var(--grad-brand);
+    display:flex;align-items:center;justify-content:center;color:#04070f;font-size:16px;font-weight:800;
+    box-shadow:0 0 20px rgba(61,125,255,0.5);
+  }
+
+  /* ===== hero ===== */
+  .hero{padding:64px 0 90px;}
+  .hero-grid{display:grid;grid-template-columns:1.05fr 0.95fr;gap:56px;align-items:center;}
+  .hero h1{font-size:clamp(34px,4.6vw,58px);font-weight:700;line-height:1.08;margin:20px 0 20px;}
+  .hero h1 .hl{background:var(--grad-brand);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .hero p.lead{font-size:18px;color:var(--text-1);max-width:520px;margin-bottom:32px;}
+  .hero-ctas{display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
+  .trust-mini{display:flex;align-items:center;gap:8px;color:var(--text-2);font-size:13.5px;margin-top:26px;}
+  .trust-mini .stars{color:#fbbf24;letter-spacing:2px;}
+
+  /* terminal signature element */
+  .terminal{
+    border-radius:18px;overflow:hidden;
+    box-shadow:0 30px 80px -20px rgba(0,0,0,0.7), 0 0 0 1px rgba(90,140,255,0.2);
+  }
+  .terminal-head{
+    background:#0c1426;padding:12px 16px;display:flex;align-items:center;gap:8px;
+    border-bottom:1px solid rgba(90,140,255,0.15);
+  }
+  .dot{width:10px;height:10px;border-radius:50%;}
+  .dot.r{background:#ff5f57;}.dot.y{background:#febc2e;}.dot.g{background:#28c840;}
+  .terminal-title{margin-left:10px;font-family:var(--font-mono);font-size:12px;color:var(--text-2);}
+  .terminal-body{
+    background:#080e1c;padding:22px 20px;font-family:var(--font-mono);font-size:13.5px;
+    color:#9fe8ff;min-height:280px;
+  }
+  .terminal-body .muted{color:var(--text-2);}
+  .terminal-body .prompt-line{color:#6fd6ff;}
+  .terminal-body .out{color:#a9f7c7;}
+  .cursor{display:inline-block;width:7px;height:15px;background:var(--cyan);vertical-align:middle;margin-left:2px;animation:blink 1s steps(1) infinite;}
+  @keyframes blink{50%{opacity:0;}}
+  .float-badge{
+    position:absolute;background:rgba(10,17,32,0.9);border:1px solid var(--surface-border);
+    border-radius:12px;padding:10px 14px;font-size:12.5px;display:flex;align-items:center;gap:8px;
+    box-shadow:0 10px 30px -10px rgba(0,0,0,0.6);
+  }
+
+  /* reveal on scroll */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  /* ===== price block ===== */
+  .price-section{padding:70px 0;}
+  .price-card{
+    max-width:560px;margin:0 auto;padding:44px 36px;text-align:center;position:relative;
+  }
+  .price-seal{
+    position:absolute;top:-16px;right:24px;background:var(--grad-brand);color:#04070f;
+    font-family:var(--font-display);font-weight:700;font-size:12.5px;padding:8px 14px;border-radius:100px;
+    transform:rotate(6deg);box-shadow:0 8px 20px -6px rgba(61,125,255,0.7);
+  }
+  .price-old{color:var(--text-2);font-size:20px;text-decoration:line-through;text-decoration-color:var(--red);}
+  .price-new{font-family:var(--font-display);font-size:clamp(48px,7vw,68px);font-weight:700;
+    background:var(--grad-brand);-webkit-background-clip:text;background-clip:text;color:transparent;margin:6px 0 4px;}
+  .price-note{color:var(--text-2);font-size:14px;margin-bottom:24px;}
+  .price-feats{display:flex;flex-direction:column;gap:10px;text-align:left;max-width:320px;margin:0 auto 28px;}
+  .price-feats li{display:flex;align-items:center;gap:10px;font-size:14.5px;color:var(--text-1);}
+  .check{color:var(--green);font-weight:700;}
+
+  /* ===== cards grid generic ===== */
+  .cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:44px;}
+  .card{padding:26px 22px;transition:transform .3s ease, border-color .3s ease;}
+  .card:hover{transform:translateY(-4px);border-color:rgba(90,140,255,0.4);}
+  .card .icon{
+    width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg, rgba(61,125,255,0.18), rgba(34,211,238,0.12));
+    border:1px solid rgba(90,140,255,0.25);font-size:20px;margin-bottom:14px;
+  }
+  .card h3{font-size:16px;font-weight:600;margin-bottom:6px;}
+  .card p{font-size:13.5px;color:var(--text-2);}
+
+  /* pain section */
+  .pain-card{padding:20px 22px;display:flex;align-items:flex-start;gap:12px;}
+  .pain-card .x{color:var(--red);font-size:18px;flex-shrink:0;}
+  .pain-card p{font-size:14.5px;color:var(--text-1);}
+
+  /* solution */
+  .solution-panel{
+    padding:48px 40px;text-align:center;margin-top:10px;
+    background:radial-gradient(600px 300px at 50% 0%, rgba(61,125,255,0.14), transparent 70%), var(--surface);
+  }
+  .solution-panel h3{font-size:clamp(22px,3vw,30px);margin-bottom:16px;}
+  .solution-panel p{color:var(--text-1);max-width:680px;margin:0 auto;font-size:16px;}
+
+  /* modules */
+  .modules-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:44px;}
+  .module-card{padding:24px;}
+  .module-card .icon{margin-bottom:12px;}
+
+  /* timeline */
+  .timeline{position:relative;margin-top:60px;padding-left:0;}
+  .timeline-track{
+    display:flex;flex-direction:column;gap:0;
+  }
+  .tl-item{display:grid;grid-template-columns:64px 1fr;gap:20px;position:relative;padding-bottom:44px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-node{
+    width:64px;height:64px;border-radius:50%;background:var(--bg-1);border:1px solid var(--surface-border);
+    display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:700;
+    color:var(--cyan);position:relative;z-index:2;font-size:18px;
+  }
+  .tl-line{
+    position:absolute;left:31px;top:64px;bottom:-44px;width:2px;
+    background:linear-gradient(180deg, rgba(61,125,255,0.5), rgba(34,211,238,0.1));
+  }
+  .tl-item:last-child .tl-line{display:none;}
+  .tl-content h3{font-size:17px;margin-bottom:6px;}
+  .tl-content p{color:var(--text-2);font-size:14.5px;}
+
+  /* compare */
+  .compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:44px;}
+  .compare-card{padding:30px 26px;}
+  .compare-card.bad{border-color:rgba(251,113,133,0.25);}
+  .compare-card.good{border-color:rgba(34,211,238,0.3);background:linear-gradient(160deg, rgba(61,125,255,0.08), rgba(34,211,238,0.04));}
+  .compare-card h4{font-family:var(--font-display);font-size:16px;margin-bottom:16px;text-transform:uppercase;letter-spacing:0.04em;}
+  .compare-card.bad h4{color:var(--red);}
+  .compare-card.good h4{color:var(--cyan);}
+  .compare-card li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:var(--text-1);padding:7px 0;}
+
+  /* guarantee */
+  .guarantee{padding:70px 0;}
+  .guarantee-card{max-width:720px;margin:0 auto;padding:46px;text-align:center;}
+  .guarantee-badge{
+    width:74px;height:74px;border-radius:50%;margin:0 auto 20px;
+    background:var(--grad-brand);display:flex;align-items:center;justify-content:center;
+    font-size:30px;box-shadow:0 0 40px rgba(61,125,255,0.5);
+  }
+
+  /* faq */
+  .faq-list{max-width:760px;margin:44px auto 0;display:flex;flex-direction:column;gap:12px;}
+  .faq-item{overflow:hidden;}
+  .faq-q{
+    padding:20px 24px;display:flex;justify-content:space-between;align-items:center;
+    cursor:pointer;font-weight:600;font-size:15.5px;
+  }
+  .faq-q .arrow{transition:transform .3s ease;color:var(--cyan);font-size:18px;}
+  .faq-item.open .arrow{transform:rotate(45deg);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease;}
+  .faq-a p{padding:0 24px 20px;color:var(--text-2);font-size:14.5px;}
+
+  /* final cta */
+  .final-cta{padding:90px 0 100px;text-align:center;}
+  .final-cta h2{font-size:clamp(30px,5vw,48px);margin-bottom:16px;}
+  .final-cta p.lead{color:var(--text-1);font-size:17px;max-width:560px;margin:0 auto 30px;}
+
+  footer{border-top:1px solid rgba(90,140,255,0.15);padding:50px 0 30px;background:var(--bg-1);}
+  .footer-grid{display:flex;justify-content:space-between;flex-wrap:wrap;gap:30px;margin-bottom:30px;}
+  .footer-links{display:flex;gap:24px;flex-wrap:wrap;color:var(--text-2);font-size:13.5px;}
+  .footer-links a:hover{color:var(--cyan);}
+  .footer-bottom{color:var(--text-2);font-size:12.5px;border-top:1px solid rgba(255,255,255,0.06);padding-top:20px;}
+
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;}
+    .compare-grid{grid-template-columns:1fr;}
+    .float-badge{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-glow"></div>
+<div class="grid-overlay"></div>
+
+<!-- PROMO BAR -->
+<div class="promo-bar">
+  <div class="promo-inner">
+    <span>🔥 <strong>PROMOÇÃO ESPECIAL POR TEMPO LIMITADO</strong></span>
+    <div class="countdown" id="countdown-top">
+      <span id="cm-top">29</span><span>:</span><span id="cs-top">59</span>
+    </div>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <div class="logo">
+      <div class="logo-mark">IA</div>
+      IA Lucrativa <span style="color:var(--cyan)">PRO</span>
+    </div>
+
+    <a 
+      href="https://ggcheckout.app/checkout/v4/6yFwaPUseVBcNZQjCIRG" 
+      target="_blank" 
+      rel="noopener noreferrer"
+      class="btn btn-primary" 
+      style="padding:11px 20px;font-size:14px;"
+    >
+      Quero acesso
+    </a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="reveal in">
+      <span class="eyebrow">Acervo completo de IA</span>
+      <h1>Use a <span class="hl">Inteligência Artificial</span> a seu favor e acelere seus resultados</h1>
+      <p class="lead">Ferramentas, tutoriais e mais de 1.000 prompts prontos, organizados em um único lugar — para economizar tempo e criar produtos digitais mesmo começando do zero.</p>
+
+      <div class="hero-ctas">
+        <a 
+          href="https://ggcheckout.app/checkout/v4/6yFwaPUseVBcNZQjCIRG" 
+          target="_blank" 
+          rel="noopener noreferrer"
+          class="btn btn-primary"
+        >
+          🚀 Quero meu acesso agora
+        </a>
+      </div>
+
+      <div class="trust-mini">
+        <span class="stars">★★★★★</span>
+        <span>Acesso imediato após a compra · Garantia de 7 dias</span>
+      </div>
+    </div>
+
+    <div class="reveal in" style="position:relative;">
+      <div class="terminal glass">
+        <div class="terminal-head">
+          <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+          <span class="terminal-title">prompt-generator.ai</span>
+        </div>
+        <div class="terminal-body" id="typer"></div>
+      </div>
+      <div class="float-badge glass" style="top:-18px;left:-18px;">📦 <span>+1.000 prompts prontos</span></div>
+      <div class="float-badge glass" style="bottom:-18px;right:-18px;">⚡ <span>Acesso vitalício</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICE -->
+<section class="price-section" id="preco">
+  <div class="wrap">
+    <div class="glass price-card reveal">
+      <div class="price-seal">Oferta de lançamento</div>
+      <div class="price-old">R$ 197,90</div>
+      <div class="price-new">R$ 27,90</div>
+      <div class="price-note">pagamento único · sem mensalidades</div>
+
+      <ul class="price-feats">
+        <li><span class="check">✔</span> Acesso imediato após a compra</li>
+        <li><span class="check">✔</span> Atualizações futuras incluídas</li>
+        <li><span class="check">✔</span> Garantia de 7 dias</li>
+      </ul>
+
+      <a 
+        href="https://ggcheckout.app/checkout/v4/6yFwaPUseVBcNZQjCIRG" 
+        target="_blank" 
+        rel="noopener noreferrer"
+        class="btn btn-primary btn-block"
+      >
+        🚀 Quero meu acesso agora
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- O QUE VOCÊ VAI ENCONTRAR -->
+<section class="section" style="padding:70px 0;">
+  <div class="wrap">
+    <div class="center reveal" style="max-width:640px;">
+      <span class="eyebrow">Dentro do acervo</span>
+      <h2 class="section-title" style="margin-top:14px;">O que você vai encontrar</h2>
+      <p class="section-sub">Tudo o que você precisa para trabalhar com IA, reunido em um só lugar.</p>
+    </div>
+    <div class="cards-grid">
+      <div class="glass card reveal"><div class="icon">🤖</div><h3>Inteligências Artificiais</h3><p>As principais IAs do mercado, organizadas por finalidade.</p></div>
+      <div class="glass card reveal"><div class="icon">🌐</div><h3>Criadores de Sites</h3><p>Plataformas para montar páginas sem precisar programar.</p></div>
+      <div class="glass card reveal"><div class="icon">💳</div><h3>Plataformas de Checkout</h3><p>Onde vender e receber pelos seus produtos digitais.</p></div>
+      <div class="glass card reveal"><div class="icon">📈</div><h3>Meta Ads</h3><p>Fundamentos para configurar campanhas no Facebook e Instagram.</p></div>
+      <div class="glass card reveal"><div class="icon">🔎</div><h3>Google Ads</h3><p>Como estruturar anúncios de busca e display.</p></div>
+      <div class="glass card reveal"><div class="icon">🎵</div><h3>TikTok Ads</h3><p>Passo a passo para anunciar dentro do TikTok.</p></div>
+      <div class="glass card reveal"><div class="icon">📝</div><h3>+1.000 Prompts</h3><p>Prompts prontos para os principais usos do dia a dia.</p></div>
+      <div class="glass card reveal"><div class="icon">📄</div><h3>Templates</h3><p>Modelos prontos para acelerar seus projetos.</p></div>
+      <div class="glass card reveal"><div class="icon">🎨</div><h3>Recursos Gratuitos</h3><p>Bancos de imagens, fontes e ferramentas sem custo.</p></div>
+      <div class="glass card reveal"><div class="icon">🎁</div><h3>Bônus Exclusivos</h3><p>Materiais extras liberados junto com o acesso.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- DOR -->
+<section style="padding:70px 0;">
+  <div class="wrap">
+    <div class="center reveal" style="max-width:640px;">
+      <span class="eyebrow">Isso soa familiar?</span>
+      <h2 class="section-title" style="margin-top:14px;">Você passa por alguma dessas situações?</h2>
+    </div>
+    <div class="cards-grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));">
+      <div class="glass pain-card reveal"><span class="x">✕</span><p>Não sabe por onde começar.</p></div>
+      <div class="glass pain-card reveal"><span class="x">✕</span><p>Perde muito tempo fazendo tarefas repetitivas.</p></div>
+      <div class="glass pain-card reveal"><span class="x">✕</span><p>Não conhece as melhores IAs para cada tarefa.</p></div>
+      <div class="glass pain-card reveal"><span class="x">✕</span><p>Tem dificuldade para criar páginas de vendas.</p></div>
+      <div class="glass pain-card reveal"><span class="x">✕</span><p>Não sabe onde vender seus produtos.</p></div>
+      <div class="glass pain-card reveal"><span class="x">✕</span><p>Não sabe configurar anúncios.</p></div>
+      <div class="glass pain-card reveal"><span class="x">✕</span><p>Fica procurando informações em vários lugares diferentes.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUÇÃO -->
+<section style="padding:20px 0 70px;">
+  <div class="wrap">
+    <div class="glass solution-panel reveal">
+      <span class="eyebrow">A solução</span>
+      <h3 style="margin-top:14px;">Um único lugar, organizado, para tudo o que você precisa</h3>
+      <p>O IA Lucrativa PRO reúne ferramentas, tutoriais, prompts e recursos em um acervo centralizado — para você parar de procurar informação espalhada e começar a aplicar.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MÓDULOS -->
+<section style="padding:70px 0;">
+  <div class="wrap">
+    <div class="center reveal" style="max-width:640px;">
+      <span class="eyebrow">O que você recebe</span>
+      <h2 class="section-title" style="margin-top:14px;">Módulos do acervo</h2>
+    </div>
+    <div class="modules-grid">
+      <div class="glass module-card reveal"><div class="icon">🤖</div><h3>Inteligências Artificiais</h3><p>Ferramentas de IA selecionadas por finalidade.</p></div>
+      <div class="glass module-card reveal"><div class="icon">🌐</div><h3>Criadores de Sites</h3><p>Plataformas para montar páginas rapidamente.</p></div>
+      <div class="glass module-card reveal"><div class="icon">💳</div><h3>Plataformas de Checkout</h3><p>Onde vender e receber pelos seus produtos.</p></div>
+      <div class="glass module-card reveal"><div class="icon">📢</div><h3>Plataformas de Anúncios</h3><p>Meta, Google e TikTok Ads em um só lugar.</p></div>
+      <div class="glass module-card reveal"><div class="icon">📝</div><h3>Prompts Premium</h3><p>Mais de 1.000 prompts prontos para usar.</p></div>
+      <div class="glass module-card reveal"><div class="icon">📄</div><h3>Templates</h3><p>Modelos prontos para diversos usos.</p></div>
+      <div class="glass module-card reveal"><div class="icon">🎁</div><h3>Recursos Gratuitos</h3><p>Ferramentas e materiais sem custo.</p></div>
+      <div class="glass module-card reveal"><div class="icon">🎓</div><h3>Tutoriais Passo a Passo</h3><p>Explicações práticas para cada ferramenta.</p></div>
+      <div class="glass module-card reveal"><div class="icon">🔄</div><h3>Atualizações</h3><p>Novo conteúdo incluído sem custo adicional.</p></div>
+      <div class="glass module-card reveal"><div class="icon">👤</div><h3>Área de Membros</h3><p>Tudo organizado e acessível a qualquer momento.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section style="padding:70px 0;">
+  <div class="wrap" style="max-width:720px;">
+    <div class="center reveal">
+      <span class="eyebrow">Passo a passo</span>
+      <h2 class="section-title" style="margin-top:14px;">Como funciona</h2>
+    </div>
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <div class="tl-node">1</div><div class="tl-line"></div>
+        <div class="tl-content"><h3>Faça sua compra</h3><p>Pagamento único, sem burocracia.</p></div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-node">2</div><div class="tl-line"></div>
+        <div class="tl-content"><h3>Receba acesso imediatamente</h3><p>Login liberado logo após a confirmação.</p></div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-node">3</div><div class="tl-line"></div>
+        <div class="tl-content"><h3>Escolha o módulo desejado</h3><p>Navegue pelo acervo conforme sua necessidade.</p></div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-node">4</div><div class="tl-line"></div>
+        <div class="tl-content"><h3>Aplique o conteúdo</h3><p>Use as ferramentas e prompts no seu dia a dia.</p></div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-node">5</div>
+        <div class="tl-content"><h3>Continue acompanhando</h3><p>Novas atualizações chegam direto na sua área de membros.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIFERENCIAIS -->
+<section style="padding:70px 0;">
+  <div class="wrap">
+    <div class="center reveal" style="max-width:640px;">
+      <span class="eyebrow">Antes e depois</span>
+      <h2 class="section-title" style="margin-top:14px;">A diferença de ter tudo organizado</h2>
+    </div>
+    <div class="compare-grid">
+      <div class="glass compare-card bad reveal">
+        <h4>Sem IA Lucrativa PRO</h4>
+        <ul>
+          <li>❌ Informação espalhada em vários lugares</li>
+          <li>❌ Muito tempo perdido pesquisando</li>
+          <li>❌ Ferramentas difíceis de encontrar</li>
+          <li>❌ Nenhuma organização</li>
+        </ul>
+      </div>
+      <div class="glass compare-card good reveal">
+        <h4>Com IA Lucrativa PRO</h4>
+        <ul>
+          <li>✅ Tudo organizado em um só lugar</li>
+          <li>✅ Tutoriais passo a passo</li>
+          <li>✅ Ferramentas selecionadas</li>
+          <li>✅ Prompts prontos para usar</li>
+          <li>✅ Atualizações incluídas</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GARANTIA -->
+<section class="guarantee">
+  <div class="wrap">
+    <div class="glass guarantee-card reveal">
+      <div class="guarantee-badge">🛡️</div>
+      <h3 style="font-size:24px;margin-bottom:12px;">Garantia de 7 dias</h3>
+      <p style="color:var(--text-1);">Se o produto não atender às suas expectativas, você pode solicitar o reembolso dentro de 7 dias, conforme as condições da plataforma de pagamento utilizada.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section style="padding:20px 0 80px;">
+  <div class="wrap">
+    <div class="center reveal" style="max-width:640px;">
+      <span class="eyebrow">Dúvidas</span>
+      <h2 class="section-title" style="margin-top:14px;">Perguntas frequentes</h2>
+    </div>
+    <div class="faq-list">
+      <div class="glass faq-item reveal">
+        <div class="faq-q">Funciona para iniciantes?<span class="arrow">+</span></div>
+        <div class="faq-a"><p>Sim. O conteúdo é organizado em tutoriais passo a passo, pensados para quem está começando do zero.</p></div>
+      </div>
+      <div class="glass faq-item reveal">
+        <div class="faq-q">Preciso pagar pelas IAs?<span class="arrow">+</span></div>
+        <div class="faq-a"><p>Muitas das ferramentas indicadas possuem versões gratuitas. Você decide se quer usar planos pagos.</p></div>
+      </div>
+      <div class="glass faq-item reveal">
+        <div class="faq-q">Como recebo acesso?<span class="arrow">+</span></div>
+        <div class="faq-a"><p>Assim que a compra é confirmada, você recebe o acesso imediatamente na área de membros.</p></div>
+      </div>
+      <div class="glass faq-item reveal">
+        <div class="faq-q">Funciona no celular?<span class="arrow">+</span></div>
+        <div class="faq-a"><p>Sim, a área de membros é totalmente responsiva e funciona em celular, tablet e computador.</p></div>
+      </div>
+      <div class="glass faq-item reveal">
+        <div class="faq-q">Terei atualizações?<span class="arrow">+</span></div>
+        <div class="faq-a"><p>Sim, todas as atualizações futuras estão incluídas no acesso, sem custo adicional.</p></div>
+      </div>
+      <div class="glass faq-item reveal">
+        <div class="faq-q">Preciso saber programação?<span class="arrow">+</span></div>
+        <div class="faq-a"><p>Não. O conteúdo foi feito para ser aplicado sem nenhum conhecimento técnico prévio.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ÚLTIMA CHAMADA -->
+<section class="final-cta">
+  <div class="wrap">
+    <div class="reveal">
+      <h2>Comece hoje mesmo.</h2>
+      <p class="lead">Tenha acesso a uma biblioteca organizada com ferramentas, tutoriais e prompts para acelerar seus projetos.</p>
+      <div class="price-old" style="margin-bottom:2px;">R$ 197,90</div>
+      <div class="price-new" style="margin-bottom:20px;">R$ 27,90</div>
+      <a href="#" class="btn btn-primary" style="padding:20px 42px;font-size:18px;">🚀 QUERO MEU ACESSO AGORA</a>
+      <div class="countdown" id="countdown-bottom" style="justify-content:center;margin-top:26px;">
+        <span id="cm-bottom">29</span><span>:</span><span id="cs-bottom">59</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="logo"><div class="logo-mark">IA</div>IA Lucrativa <span style="color:var(--cyan)">PRO</span></div>
+      <div class="footer-links">
+        <a href="#">Política de Privacidade</a>
+        <a href="#">Termos de Uso</a>
+        <a href="#">Contato</a>
+        <a href="#">Suporte</a>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 IA Lucrativa PRO. Todos os direitos reservados.</div>
+  </div>
+</footer>
+
+<script>
+  // ---- Countdown (29:59, loops) ----
+  function startCountdown(minEl, secEl){
+    let total = 29*60 + 59;
+    function tick(){
+      const m = Math.floor(total/60), s = total%60;
+      minEl.textContent = String(m).padStart(2,'0');
+      secEl.textContent = String(s).padStart(2,'0');
+      total = total > 0 ? total - 1 : 29*60+59;
+    }
+    tick();
+    setInterval(tick, 1000);
+  }
+  startCountdown(document.getElementById('cm-top'), document.getElementById('cs-top'));
+  startCountdown(document.getElementById('cm-bottom'), document.getElementById('cs-bottom'));
+
+  // ---- Reveal on scroll ----
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  }, {threshold:0.15});
+  revealEls.forEach(el=>io.observe(el));
+
+  // ---- FAQ accordion ----
+  document.querySelectorAll('.faq-item').forEach(item=>{
+    const q = item.querySelector('.faq-q');
+    const a = item.querySelector('.faq-a');
+    q.addEventListener('click', ()=>{
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(o=>{ o.classList.remove('open'); o.querySelector('.faq-a').style.maxHeight=null; });
+      if(!isOpen){ item.classList.add('open'); a.style.maxHeight = a.scrollHeight + 'px'; }
+    });
+  });
+
+  // ---- Terminal typing effect ----
+  const script = [
+    {type:'prompt', text:'$ gerar-prompt "criar produto digital"'},
+    {type:'out', text:'> Analisando nicho...'},
+    {type:'out', text:'> Prompt otimizado gerado ✔'},
+    {type:'blank'},
+    {type:'prompt', text:'$ gerar-copy "página de vendas"'},
+    {type:'out', text:'> Estruturando headline...'},
+    {type:'out', text:'> Copy pronta em 3s ✔'},
+    {type:'blank'},
+    {type:'prompt', text:'$ acervo --total-prompts'},
+    {type:'out', text:'> 1.247 prompts disponíveis'},
+  ];
+  const typerEl = document.getElementById('typer');
+  let li = 0, ci = 0;
+  function typeLoop(){
+    if(li >= script.length){ setTimeout(()=>{ typerEl.innerHTML=''; li=0; ci=0; typeLoop(); }, 1800); return; }
+    const line = script[li];
+    if(line.type === 'blank'){
+      typerEl.innerHTML += '<br>';
+      li++; ci=0;
+      setTimeout(typeLoop, 200);
+      return;
+    }
+    const cls = line.type === 'prompt' ? 'prompt-line' : 'out';
+    const full = line.text;
+    if(ci === 0){ typerEl.innerHTML += `<div class="${cls}" id="line${li}"></div>`; }
+    const lineEl = document.getElementById('line'+li);
+    if(ci <= full.length){
+      lineEl.innerHTML = full.slice(0, ci) + '<span class="cursor"></span>';
+      ci++;
+      setTimeout(typeLoop, line.type==='prompt' ? 32 : 18);
+    } else {
+      lineEl.innerHTML = full;
+      li++; ci=0;
+      setTimeout(typeLoop, 260);
+    }
+  }
+  typeLoop();
+</script>
+</body>
+</html>
